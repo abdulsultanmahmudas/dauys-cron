@@ -9,4 +9,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Ping scheduler
-        run: curl -fsS -m 110 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" https://dauys-beta.vercel.app/api/cron/tick
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS -m 110 -H "Authorization: Bearer $CRON_SECRET" https://dauys-beta.vercel.app/api/cron/tick
